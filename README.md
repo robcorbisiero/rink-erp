@@ -4,6 +4,8 @@ An independent ERP portfolio project for a fictional hockey equipment distributo
 
 [![SQL Server integration](https://github.com/robcorbisiero/rink-erp/actions/workflows/ci.yml/badge.svg)](https://github.com/robcorbisiero/rink-erp/actions/workflows/ci.yml)
 
+**[Try the live demo](https://rink-erp.vercel.app/)**
+
 **Review the project:** [Engineering case study](docs/case-study.md) · [Application endpoints](Program.cs) · [SQL Server tests](smoke.py)
 
 The Vercel build serves an interactive browser demo from `wwwroot`. Its fictional records stay in the visitor’s browser and can be reset from the page. Run locally for the .NET API, SQL Server persistence and JSON/XML integration.
