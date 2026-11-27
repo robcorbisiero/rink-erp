@@ -1,9 +1,18 @@
+import { createDemo } from './demo.js';
+
+const configuration = await fetch('./runtime.json').then(r => r.ok ? r.json() : { demo: false });
+const demo = configuration.demo ? createDemo(localStorage) : null;
+if (demo) {
+  document.querySelector('#demo').hidden = false;
+  document.querySelector('#reset').onclick = () => { demo.reset(); refresh().catch(report); };
+}
 const form = document.querySelector('#order');
 const status = document.querySelector('#status');
 const money = new Intl.NumberFormat('en-CA', { style: 'currency', currency: 'CAD' });
 const report = error => { status.textContent = error.message; };
 
 async function request(path, options) {
+  if (demo) return demo.request(path, options);
   const response = await fetch(path, options);
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));

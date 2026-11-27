@@ -2,6 +2,12 @@
 
 An independent ERP portfolio project for a fictional hockey equipment distributor. It follows a purchase receipt and a sales shipment from order entry through inventory and accounting, with a REST API and XML order ingestion.
 
+[![SQL Server integration](https://github.com/robcorbisiero/rink-erp/actions/workflows/ci.yml/badge.svg)](https://github.com/robcorbisiero/rink-erp/actions/workflows/ci.yml)
+
+**Review the project:** [Engineering case study](docs/case-study.md) · [Application endpoints](Program.cs) · [SQL Server tests](smoke.py)
+
+The Vercel build serves an interactive browser demo from `wwwroot`. Its fictional records stay in the visitor’s browser and can be reset from the page. Run locally for the .NET API, SQL Server persistence and JSON/XML integration.
+
 ## Run locally
 
 Requires .NET 10 and SQL Server 2022. Docker Compose can start a local Developer edition database on x86-64 Linux or a compatible Docker host. SQL Server Linux containers are supported on x86-64 hosts. On Apple Silicon, use an accessible x86-64 SQL Server host, such as a local lab server, and set the connection string to that host. Review the SQL Server Developer edition license before starting the container.
