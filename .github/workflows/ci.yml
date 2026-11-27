@@ -1,0 +1,32 @@
+name: Test against SQL Server
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    env:
+      ERP_DB_PASSWORD: "CITestOnly!2026"
+      ConnectionStrings__ERP: "Server=127.0.0.1,1433;Database=RinkErpCI;User ID=sa;Password=CITestOnly!2026;TrustServerCertificate=true;Connect Timeout=3"
+      ASPNETCORE_URLS: http://127.0.0.1:5080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet build --configuration Release
+      - run: docker compose up -d db
+      - name: Initialize isolated database
+        run: |
+          for attempt in {1..30}; do
+            if dotnet run -c Release --no-build -- --migrate; then exit 0; fi
+            sleep 2
+          done
+          docker compose logs db
+          exit 1
+      - name: Run integration checks
+        run: |
+          dotnet run -c Release --no-build > server.log 2>&1 &
+          trap 'cat server.log' EXIT
+          curl --retry 25 --retry-connrefused --retry-delay 1 --fail --silent http://127.0.0.1:5080/api/inventory
+          python3 smoke.py

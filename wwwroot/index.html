@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rink ERP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f5;color:#172c32;font:16px system-ui}header{background:#102f36;color:white;padding:30px max(5vw,18px)}h1,h2,p{margin:0 0 12px}main{max-width:1180px;margin:auto;padding:24px 18px;display:grid;gap:16px}section{background:white;border:1px solid #dce6e5;border-radius:14px;padding:18px;overflow:auto}form{display:flex;align-items:end;flex-wrap:wrap;gap:12px}label{display:grid;gap:5px}input,select,button{font:inherit;padding:8px;border:1px solid #81979a;border-radius:6px}button{background:#155c59;color:white;cursor:pointer}td,th{text-align:left;padding:8px;border-bottom:1px solid #e4eded;white-space:nowrap}table{width:100%;border-collapse:collapse}#status{margin:10px 0 0;color:#90311f}
+</style>
+<header><h1>Rink ERP</h1><p>Hockey equipment purchasing, sales and inventory</p></header>
+<main>
+<section><h2>Create order</h2>
+<form id="order"><label>Type<select name="kind"><option value="purchase">Purchase</option><option value="sale">Sale</option></select></label>
+<label>Product<select name="sku" required></select></label><label>Supplier or customer<input name="partner" maxlength="100" required></label>
+<label>Quantity<input name="quantity" type="number" min="1" max="1000000" value="1" required></label>
+<label>Unit price (CAD)<input name="unitPrice" type="number" min=".01" max="10000000" step=".01" required></label>
+<button>Create order</button></form><p role="status" id="status"></p></section>
+<section><h2>Inventory</h2><table id="inventory"></table></section>
+<section><h2>Orders</h2><table id="orders"></table></section>
+<section><h2>Trial balance</h2><table id="balance"></table></section>
+<section><h2>Journal</h2><table id="ledger"></table></section>
+</main><script src="app.js"></script></html>
